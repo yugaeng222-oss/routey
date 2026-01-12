@@ -9,7 +9,7 @@ import {
   MessageCircle, 
   User, 
   MapPin,
-  Plus
+  ArrowRight
 } from "lucide-react";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
@@ -77,31 +77,29 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Additional 4 Cards */}
-                {[...Array(4)].map((_, i) => (
-                  <div key={i} className="min-w-[290px] h-[355px] relative rounded-[10px] overflow-hidden group shrink-0">
-                    <img 
-                      src={beachImg}
-                      alt="Beach" 
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/70" />
-                    <div className="absolute top-4 left-4 flex flex-col gap-2">
-                      <Heart className="w-6 h-6 text-white" />
-                      <Info className="w-6 h-6 text-white" />
-                    </div>
-                    <div className="absolute bottom-6 left-4 right-4">
-                      <h3 className="text-white text-xl font-bold mb-2">겨울바다와 강릉 감성 한 스푼</h3>
-                      <div className="flex flex-wrap gap-1.5">
-                        {['#4인여행', '#1박2일', '#인생샷스팟', '#겨울바다', '#맛집투어'].map((tag) => (
-                          <span key={tag} className="text-[10px] px-2 py-1 bg-white/20 backdrop-blur-sm rounded-full text-white border border-white/30">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
+                {/* Card 2 */}
+                <div className="min-w-[290px] h-[355px] relative rounded-[10px] overflow-hidden group shrink-0">
+                  <img 
+                    src={beachImg}
+                    alt="Beach" 
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/70" />
+                  <div className="absolute top-4 left-4 flex flex-col gap-2">
+                    <Heart className="w-6 h-6 text-white" />
+                    <Info className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="absolute bottom-6 left-4 right-4">
+                    <h3 className="text-white text-xl font-bold mb-2">겨울바다 여행</h3>
+                    <div className="flex flex-wrap gap-1.5">
+                      {['#4인여행', '#겨울바다'].map((tag) => (
+                        <span key={tag} className="text-[10px] px-2 py-1 bg-white/20 backdrop-blur-sm rounded-full text-white border border-white/30">
+                          {tag}
+                        </span>
+                      ))}
                     </div>
                   </div>
-                ))}
+                </div>
               </div>
             </section>
 
@@ -134,28 +132,33 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Additional 4 Small Cards */}
-                {[...Array(4)].map((_, i) => (
-                  <div key={i} className="min-w-[160px] shrink-0 flex flex-col gap-2">
-                    <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
-                      <img 
-                        src={libraryImg}
-                        alt="Library" 
-                        className="w-full h-full object-cover"
-                      />
-                      <Heart className="absolute top-3 left-3 w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-base tracking-tight">현대카드 뮤직라이브러리</h3>
-                      <p className="text-xs text-gray-500">용산구 도서관</p>
-                      <div className="flex items-center gap-1 mt-1">
-                        <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                        <span className="text-xs font-bold">5.0</span>
-                        <span className="text-xs text-gray-400">(800)</span>
-                      </div>
+                {/* Small Card 2 */}
+                <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
+                  <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
+                    <img 
+                      src={libraryImg}
+                      alt="Library" 
+                      className="w-full h-full object-cover"
+                    />
+                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-base tracking-tight">현대카드 뮤직라이브러리</h3>
+                    <p className="text-xs text-gray-500">용산구 도서관</p>
+                    <div className="flex items-center gap-1 mt-1">
+                      <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                      <span className="text-xs font-bold">5.0</span>
+                      <span className="text-xs text-gray-400">(800)</span>
                     </div>
                   </div>
-                ))}
+                </div>
+
+                 {/* Small Card 3 (Partial to show scroll) */}
+                 <div className="min-w-[160px] shrink-0 flex flex-col gap-2 opacity-50">
+                  <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative bg-gray-200">
+                     {/* Placeholder */}
+                  </div>
+                </div>
               </div>
             </section>
 
@@ -248,7 +251,7 @@ export default function HomePage() {
           </div>
           <div className="relative -top-5">
              <div className="w-14 h-14 bg-sky-500 rounded-full flex items-center justify-center shadow-lg shadow-sky-200">
-               <Plus className="w-8 h-8 text-white stroke-[3]" />
+               <div className="w-0.5 h-6 bg-white rounded-full"></div>
              </div>
           </div>
           <div className="flex flex-col items-center gap-1 text-gray-400">
