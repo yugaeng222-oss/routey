@@ -72,7 +72,7 @@ export default function HomePage() {
                     <h3 className="text-white text-xl font-bold mb-2">눈 내린 고궁과 온실 속 티타임</h3>
                     <div className="flex flex-wrap gap-1.5">
                       {['#혼자놀기', '#눈오는날', '#고궁산책', '#장박뷰맛집', '#20대감성'].map((tag) => (
-                        <span key={tag} className="text-[10px] px-2 py-1 bg-white/20 backdrop-blur-sm rounded-full text-white border border-white/30">
+                        <span key={tag} className="text-[13px] px-2 py-1 bg-white/20 backdrop-blur-sm rounded-full text-white border border-white/30">
                           {tag}
                         </span>
                       ))}
@@ -96,7 +96,7 @@ export default function HomePage() {
                     <h3 className="text-white text-xl font-bold mb-2">겨울바다 여행</h3>
                     <div className="flex flex-wrap gap-1.5">
                       {['#4인여행', '#겨울바다'].map((tag) => (
-                        <span key={tag} className="text-[10px] px-2 py-1 bg-white/20 backdrop-blur-sm rounded-full text-white border border-white/30">
+                        <span key={tag} className="text-[13px] px-2 py-1 bg-white/20 backdrop-blur-sm rounded-full text-white border border-white/30">
                           {tag}
                         </span>
                       ))}
