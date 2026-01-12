@@ -113,7 +113,7 @@ export default function HomePage() {
                 <span className="text-sm text-gray-400 flex items-center">더보기 +</span>
               </div>
               
-              <div className="flex overflow-x-auto px-5 gap-[15px] pb-4 scrollbar-hide">
+              <div className="flex overflow-x-auto px-5 gap-[15px] pb-6 scrollbar-hide">
                 {/* Small Card 1 */}
                 <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
                   <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
@@ -219,8 +219,8 @@ export default function HomePage() {
                   </div>
                 </div>
                 
-                {/* Spacing for horizontal scroll to ensure 20px margin after last card */}
-                <div className="min-w-[20px] h-[160px] shrink-0" />
+                {/* Fixed Spacer for end of scroll */}
+                <div className="w-5 shrink-0" aria-hidden="true" />
               </div>
             </section>
 
