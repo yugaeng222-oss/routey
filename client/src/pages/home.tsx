@@ -163,11 +163,12 @@ export default function HomePage() {
             </section>
 
             {/* Banner */}
-            <section className="mt-8 mx-0 relative overflow-hidden flex justify-center h-auto">
+            <section className="mt-8 mx-0 relative overflow-hidden flex justify-center w-full">
                <img 
                  src={bannerImg} 
                  alt="New Year Coupon Pack" 
-                 className="w-full h-auto object-contain"
+                 className="w-full h-auto block"
+                 style={{ objectFit: 'contain' }}
                />
             </section>
 
