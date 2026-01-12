@@ -66,7 +66,7 @@ export default function HomePage() {
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/70" />
                   <div className="absolute top-4 left-4 flex flex-col gap-2">
                     <Heart className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                    <Info className="w-6 h-6 text-white" />
+                    <Info className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                   </div>
                   <div className="absolute bottom-6 left-4 right-4">
                     <h3 className="text-white text-xl font-bold mb-2">눈 내린 고궁과 온실 속 티타임</h3>
@@ -90,7 +90,7 @@ export default function HomePage() {
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/70" />
                   <div className="absolute top-4 left-4 flex flex-col gap-2">
                     <Heart className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                    <Info className="w-6 h-6 text-white" />
+                    <Info className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                   </div>
                   <div className="absolute bottom-6 left-4 right-4">
                     <h3 className="text-white text-xl font-bold mb-2">겨울바다 여행</h3>
