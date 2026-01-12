@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { 
   Search, 
   Menu, 
@@ -9,11 +10,9 @@ import {
   MessageCircle, 
   User, 
   MapPin,
-  ArrowRight
+  Plus
 } from "lucide-react";
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 
 // Import stock images
 import palaceImg from '@assets/stock_images/korean_palace_winter_9e5931cb.jpg';
@@ -22,293 +21,219 @@ import perfumeImg from '@assets/stock_images/perfume_making_works_81b7327b.jpg';
 import libraryImg from '@assets/stock_images/modern_vinyl_library_04729a47.jpg';
 import comicCafeImg from '@assets/stock_images/cozy_comic_book_cafe_e96dcdc1.jpg';
 import cinemaImg from '@assets/stock_images/cinema_theater_inter_36a21a03.jpg';
-import bannerImg from '@assets/banner_1768186626783.png';
 import parkImg from '@assets/stock_images/han_river_park_seoul_961e6b70.jpg';
 import cafeImg from '@assets/stock_images/cozy_korean_cafe_int_30540cfd.jpg';
 import potteryImg from '@assets/stock_images/pottery_ceramic_work_081324e4.jpg';
 import galleryImg from '@assets/stock_images/modern_art_gallery_e_6114cef1.jpg';
 
+const useDragScroll = () => {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const slider = ref.current;
+    if (!slider) return;
+
+    let isDown = false;
+    let startX: number;
+    let scrollLeft: number;
+
+    const onMouseDown = (e: MouseEvent) => {
+      isDown = true;
+      slider.classList.add('active');
+      startX = e.pageX - slider.offsetLeft;
+      scrollLeft = slider.scrollLeft;
+    };
+
+    const onMouseLeave = () => {
+      isDown = false;
+      slider.classList.remove('active');
+    };
+
+    const onMouseUp = () => {
+      isDown = false;
+      slider.classList.remove('active');
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - slider.offsetLeft;
+      const walk = (x - startX) * 2;
+      slider.scrollLeft = scrollLeft - walk;
+    };
+
+    slider.addEventListener('mousedown', onMouseDown);
+    slider.addEventListener('mouseleave', onMouseLeave);
+    slider.addEventListener('mouseup', onMouseUp);
+    slider.addEventListener('mousemove', onMouseMove);
+
+    return () => {
+      slider.removeEventListener('mousedown', onMouseDown);
+      slider.removeEventListener('mouseleave', onMouseLeave);
+      slider.removeEventListener('mouseup', onMouseUp);
+      slider.removeEventListener('mousemove', onMouseMove);
+    };
+  }, []);
+
+  return ref;
+};
+
 export default function HomePage() {
+  const scrollRef1 = useDragScroll();
+  const scrollRef2 = useDragScroll();
+
   return (
-    <div className="flex justify-center bg-slate-100 min-h-screen">
-      <div className="w-full max-w-[390px] min-h-screen bg-white pb-24 font-sans text-slate-900 shadow-xl relative overflow-hidden flex flex-col">
+    <div className="flex justify-center bg-[#F8F9FA] min-h-screen font-pretendard">
+      <div className="w-[390px] min-h-screen bg-white pb-[100px] shadow-2xl relative overflow-x-hidden flex flex-col">
         {/* Header */}
-        <header className="flex items-center justify-between px-5 pt-[18px] pb-2 bg-white sticky top-0 z-50">
-          <div className="text-2xl font-bold text-sky-500 font-sans tracking-tighter" style={{ marginLeft: '0px' }}>
-            <span className="flex items-center gap-1">
-              <Compass className="w-6 h-6" />
-              ROUTEY
-            </span>
+        <header className="flex items-center justify-between px-5 h-[60px] bg-white sticky top-0 z-[100] border-b border-gray-50">
+          <div className="flex items-center gap-1 text-sky-500 font-bold text-xl tracking-tight">
+            <Compass className="w-6 h-6" />
+            <span>ROUTEY</span>
           </div>
-          <div className="flex items-center gap-[17px]" style={{ marginRight: '0px' }}>
-            <Search className="w-6 h-6 text-slate-800" />
-            <Menu className="w-6 h-6 text-slate-800" />
+          <div className="flex items-center gap-4">
+            <Search className="w-6 h-6 text-gray-800 cursor-pointer" />
+            <Menu className="w-6 h-6 text-gray-800 cursor-pointer" />
           </div>
         </header>
 
-        <ScrollArea className="flex-1 w-full">
-          <div className="pb-8">
-            {/* Section 1: 내 취향에 맞는 활동 추천 */}
-            <section className="mt-10">
-              <div className="flex items-center justify-between px-5 mb-[17px] relative">
-                <h2 className="text-xl font-bold text-slate-900">내 취향에 맞는 활동 추천</h2>
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  className="text-[13px] text-[#767676] font-light flex items-center absolute right-5 top-1/2 -translate-y-1/2 h-8 px-3 rounded-full border-gray-200 bg-white shadow-sm hover:bg-gray-50 active:scale-95 transition-transform"
-                  data-testid="button-more-section-1"
-                  onClick={() => window.location.href = '/discover?category=recommendation'}
-                >
-                  더보기 +
-                </Button>
-              </div>
-              
-              <ScrollArea className="w-full">
-                <div className="flex px-5 gap-[15px] pb-4">
-                  {/* Card 1 */}
-                  <div className="min-w-[280px] h-[350px] relative rounded-[15px] overflow-hidden shrink-0 shadow-lg border border-gray-100">
-                    <img 
-                      src={palaceImg}
-                      alt="Palace" 
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/90" />
-                    <div className="absolute top-4 left-4 flex flex-col gap-2">
-                      <Heart className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                      <Info className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                    </div>
-                    <div className="absolute bottom-6 left-4 right-4">
-                      <h3 className="text-white text-xl font-bold mb-3 leading-tight">눈 내린 고궁과 온실 속 티타임</h3>
-                      <div className="flex flex-wrap gap-2">
-                        {['#혼자놀기', '#눈오는날', '#고궁산책'].map((tag) => (
-                          <span key={tag} className="text-[12px] px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-white border border-white/20 font-light">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
+        <main className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide">
+          {/* Section 1 */}
+          <section className="mt-10">
+            <div className="flex items-center justify-between px-5 mb-4">
+              <h2 className="text-[19px] font-bold text-gray-900">내 취향에 맞는 활동 추천</h2>
+              <Button 
+                variant="ghost" 
+                className="text-[13px] text-[#767676] font-light h-auto p-0 hover:bg-transparent"
+                onClick={() => window.location.href = '/discover'}
+              >
+                더보기 +
+              </Button>
+            </div>
+            <div 
+              ref={scrollRef1}
+              className="flex gap-[15px] px-5 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none"
+              style={{ scrollSnapType: 'x proximity' }}
+            >
+              {[
+                { img: palaceImg, title: "눈 내린 고궁과 온실 속 티타임", tags: ["#혼자놀기", "#눈오는날", "#고궁산책"] },
+                { img: beachImg, title: "겨울바다 여행과 강릉 감성", tags: ["#4인여행", "#겨울바다", "#맛집투어"] }
+              ].map((item, idx) => (
+                <div key={idx} className="min-w-[280px] h-[350px] relative rounded-[20px] overflow-hidden shrink-0 shadow-lg scroll-snap-align-start group">
+                  <img src={item.img} alt="" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80" />
+                  <div className="absolute top-4 left-4 flex flex-col gap-2">
+                    <Heart className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
+                    <Info className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
+                  </div>
+                  <div className="absolute bottom-6 left-5 right-5">
+                    <h3 className="text-white text-xl font-bold mb-3 leading-tight">{item.title}</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {item.tags.map(tag => (
+                        <span key={tag} className="text-[12px] px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-white border border-white/20 font-light">
+                          {tag}
+                        </span>
+                      ))}
                     </div>
                   </div>
-
-                  {/* Card 2 */}
-                  <div className="min-w-[280px] h-[350px] relative rounded-[15px] overflow-hidden shrink-0 shadow-lg border border-gray-100">
-                    <img 
-                      src={beachImg}
-                      alt="Beach" 
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/90" />
-                    <div className="absolute top-4 left-4 flex flex-col gap-2">
-                      <Heart className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                      <Info className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                    </div>
-                    <div className="absolute bottom-6 left-4 right-4">
-                      <h3 className="text-white text-xl font-bold mb-3 leading-tight">겨울바다 여행과 강릉 감성 한 스푼</h3>
-                      <div className="flex flex-wrap gap-2">
-                        {['#4인여행', '#겨울바다', '#맛집투어'].map((tag) => (
-                          <span key={tag} className="text-[12px] px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-white border border-white/20 font-light">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="min-w-[20px] shrink-0" />
                 </div>
-                <ScrollBar orientation="horizontal" className="hidden" />
-              </ScrollArea>
-            </section>
+              ))}
+              <div className="min-w-[20px] shrink-0" />
+            </div>
+          </section>
 
-            {/* Section 2: 오늘을 특별하게 만드는 방법 */}
-            <section className="mt-8 overflow-visible">
-              <div className="flex items-center justify-between px-5 mb-[17px] relative">
-                <h2 className="text-xl font-bold text-slate-900">오늘을 특별하게 만드는 방법</h2>
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  className="text-[13px] text-[#767676] font-light flex items-center absolute right-5 top-1/2 -translate-y-1/2 h-8 px-3 rounded-full border-gray-200 bg-white shadow-sm hover:bg-gray-50 active:scale-95 transition-transform"
-                  data-testid="button-more-section-2"
-                  onClick={() => window.location.href = '/discover?category=daily'}
-                >
-                  더보기 +
-                </Button>
-              </div>
-              
-              <ScrollArea className="w-full">
-                <div className="flex px-5 gap-[15px] pb-6">
-                  {/* Small Card 1 */}
-                  <div className="min-w-[150px] shrink-0 flex flex-col gap-2 group cursor-pointer">
-                    <div className="w-full h-[150px] rounded-[15px] overflow-hidden relative shadow-md border border-gray-100">
-                      <img 
-                        src={perfumeImg}
-                        alt="Perfume" 
-                        className="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500"
-                      />
-                      <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                    </div>
-                    <div className="px-1">
-                      <h3 className="font-bold text-[15px] leading-snug group-hover:text-sky-500 transition-colors">닷노트</h3>
-                      <p className="text-[12px] text-gray-500 font-light">강남구 향수공방</p>
-                      <div className="flex items-center gap-1 mt-1">
-                        <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                        <span className="text-[12px] font-bold">5.0</span>
-                        <span className="text-[12px] text-gray-400">(1.5k)</span>
-                      </div>
+          {/* Section 2 */}
+          <section className="mt-10">
+            <div className="flex items-center justify-between px-5 mb-4">
+              <h2 className="text-[19px] font-bold text-gray-900">오늘을 특별하게 만드는 방법</h2>
+              <Button 
+                variant="ghost" 
+                className="text-[13px] text-[#767676] font-light h-auto p-0 hover:bg-transparent"
+              >
+                더보기 +
+              </Button>
+            </div>
+            <div 
+              ref={scrollRef2}
+              className="flex gap-[15px] px-5 overflow-x-auto scrollbar-hide cursor-grab active:cursor-grabbing select-none"
+            >
+              {[
+                { img: perfumeImg, name: "닷노트", loc: "강남구 향수공방", star: "5.0", count: "1.5k" },
+                { img: libraryImg, name: "현대카드 뮤직라이브러리", loc: "용산구 도서관", star: "5.0", count: "800" },
+                { img: cafeImg, name: "온도커피", loc: "성수동 카페", star: "4.8", count: "2.3k" }
+              ].map((item, idx) => (
+                <div key={idx} className="min-w-[150px] shrink-0 flex flex-col gap-2 group">
+                  <div className="w-full h-[150px] rounded-[20px] overflow-hidden relative shadow-md border border-gray-100">
+                    <img src={item.img} alt="" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
+                  </div>
+                  <div className="px-1">
+                    <h3 className="font-bold text-[15px] group-hover:text-sky-500 transition-colors truncate">{item.name}</h3>
+                    <p className="text-[12px] text-gray-500 font-light">{item.loc}</p>
+                    <div className="flex items-center gap-1 mt-1">
+                      <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                      <span className="text-[12px] font-bold">{item.star}</span>
+                      <span className="text-[12px] text-gray-400">({item.count})</span>
                     </div>
                   </div>
-
-                  {/* Small Card 2 */}
-                  <div className="min-w-[150px] shrink-0 flex flex-col gap-2 group cursor-pointer">
-                    <div className="w-full h-[150px] rounded-[15px] overflow-hidden relative shadow-md border border-gray-100">
-                      <img 
-                        src={libraryImg}
-                        alt="Library" 
-                        className="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500"
-                      />
-                      <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                    </div>
-                    <div className="px-1">
-                      <h3 className="font-bold text-[15px] leading-snug group-hover:text-sky-500 transition-colors truncate">현대카드 뮤직라이브러리</h3>
-                      <p className="text-[12px] text-gray-500 font-light">용산구 도서관</p>
-                      <div className="flex items-center gap-1 mt-1">
-                        <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                        <span className="text-[12px] font-bold">5.0</span>
-                        <span className="text-[12px] text-gray-400">(800)</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Small Card 3 */}
-                  <div className="min-w-[150px] shrink-0 flex flex-col gap-2 group cursor-pointer">
-                    <div className="w-full h-[150px] rounded-[15px] overflow-hidden relative shadow-md border border-gray-100">
-                      <img 
-                        src={cafeImg}
-                        alt="Cafe" 
-                        className="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500"
-                      />
-                      <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                    </div>
-                    <div className="px-1">
-                      <h3 className="font-bold text-[15px] leading-snug group-hover:text-sky-500 transition-colors">온도커피</h3>
-                      <p className="text-[12px] text-gray-500 font-light">성수동 카페</p>
-                      <div className="flex items-center gap-1 mt-1">
-                        <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                        <span className="text-[12px] font-bold">4.8</span>
-                        <span className="text-[12px] text-gray-400">(2.3k)</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="min-w-[20px] shrink-0" />
                 </div>
-                <ScrollBar orientation="horizontal" className="hidden" />
-              </ScrollArea>
-            </section>
+              ))}
+              <div className="min-w-[20px] shrink-0" />
+            </div>
+          </section>
 
-            {/* Banner */}
-            <section className="mt-8 px-0 flex justify-center w-full">
-               <img 
-                 src={bannerImg} 
-                 alt="New Year Coupon Pack" 
-                 className="w-full h-auto block"
-                 style={{ objectFit: 'contain' }}
-               />
-            </section>
-
-            {/* Section 3: 내 주변의 새로운 발견 */}
-            <section className="mt-10 px-5">
-              <h2 className="text-xl font-bold text-slate-900 mb-[17px]">내 주변의 새로운 발견</h2>
-              
-              {/* List Items */}
-              <div className="flex flex-col gap-6">
-                {/* Item 1 */}
-                <div className="flex gap-4 relative">
-                  <div className="w-[80px] h-[80px] rounded-[12px] overflow-hidden shrink-0">
-                    <img 
-                      src={comicCafeImg}
-                      alt="Place" 
-                      className="w-full h-full object-cover"
-                    />
+          {/* Section 3 */}
+          <section className="mt-10 px-5 mb-10">
+            <h2 className="text-[19px] font-bold text-gray-900 mb-5">내 주변의 새로운 발견</h2>
+            <div className="flex flex-col gap-6">
+              {[
+                { img: comicCafeImg, name: "벌툰 논현점", loc: "서울-강남구", dist: "도보 5~10분" },
+                { img: cinemaImg, name: "KU 시네마테크", loc: "서울-강남구", dist: "도보 10~15분" },
+                { img: parkImg, name: "망원 한강공원", loc: "서울-마포구", dist: "차량 15분" }
+              ].map((item, idx) => (
+                <div key={idx} className="flex gap-4 items-center">
+                  <div className="w-20 h-20 rounded-[15px] overflow-hidden shrink-0 shadow-sm border border-gray-50 relative">
+                    <img src={item.img} alt="" className="w-full h-full object-cover" />
+                    <Heart className="absolute top-2 left-2 w-4 h-4 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                   </div>
-                  <Heart className="absolute top-2 left-2 w-4 h-4 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                  <div className="flex flex-col justify-center gap-1">
-                    <h3 className="font-bold text-base">벌툰 논현점</h3>
-                    <p className="text-sm text-gray-400">서울-강남구</p>
-                    <div className="flex items-center gap-1 text-xs text-gray-500 mt-1">
+                  <div className="flex flex-col gap-0.5">
+                    <h3 className="font-bold text-base">{item.name}</h3>
+                    <p className="text-sm text-gray-400 font-light">{item.loc}</p>
+                    <div className="flex items-center gap-1 text-[11px] text-gray-400 mt-1">
                       <MapPin className="w-3 h-3" />
-                      <span>도보 5~10분 (3km)</span>
+                      <span>{item.dist}</span>
                     </div>
                   </div>
                 </div>
+              ))}
+            </div>
+          </section>
+        </main>
 
-                {/* Item 2 */}
-                <div className="flex gap-4 relative">
-                  <div className="w-[80px] h-[80px] rounded-[12px] overflow-hidden shrink-0">
-                    <img 
-                      src={cinemaImg}
-                      alt="Place" 
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <Heart className="absolute top-2 left-2 w-4 h-4 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                  <div className="flex flex-col justify-center gap-1">
-                    <h3 className="font-bold text-base">KU 시네마테크</h3>
-                    <p className="text-sm text-gray-400">서울-강남구</p>
-                    <div className="flex items-center gap-1 text-xs text-gray-500 mt-1">
-                      <MapPin className="w-3 h-3" />
-                      <span>도보 5~10분 (3km)</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Item 3 */}
-                <div className="flex gap-4 relative">
-                  <div className="w-[80px] h-[80px] rounded-[12px] overflow-hidden shrink-0">
-                    <img 
-                      src={parkImg}
-                      alt="Place" 
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <Heart className="absolute top-2 left-2 w-4 h-4 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                  <div className="flex flex-col justify-center gap-1">
-                    <h3 className="font-bold text-base">망원 한강공원</h3>
-                    <p className="text-sm text-gray-400">서울-강남구</p>
-                    <div className="flex items-center gap-1 text-xs text-gray-500 mt-1">
-                      <MapPin className="w-3 h-3" />
-                      <span>도보 5~10분 (3km)</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
-        </ScrollArea>
-
-        {/* Bottom Navigation */}
-        <div className="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-6 py-3 flex justify-between items-end z-50 h-[80px] pb-6 rounded-t-[20px] shadow-[0_-5px_10px_rgba(0,0,0,0.02)]">
-          <div className="flex flex-col items-center gap-1 text-slate-800">
+        {/* Fixed Bottom Nav */}
+        <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-[390px] h-[85px] bg-white border-t border-gray-100 flex items-center justify-around px-6 z-[200] rounded-t-[25px] shadow-[0_-5px_20px_rgba(0,0,0,0.05)]">
+          <div className="flex flex-col items-center gap-1 text-sky-500 cursor-pointer">
             <Home className="w-6 h-6 stroke-[1.5]" />
-            <span className="text-[10px]">홈</span>
+            <span className="text-[10px] font-medium">홈</span>
           </div>
-          <div className="flex flex-col items-center gap-1 text-gray-400">
+          <div className="flex flex-col items-center gap-1 text-gray-300 cursor-pointer">
             <Compass className="w-6 h-6 stroke-[1.5]" />
-            <span className="text-[10px]">탐색</span>
+            <span className="text-[10px] font-medium">탐색</span>
           </div>
-          <div className="relative -top-5">
-             <div className="w-14 h-14 bg-sky-500 rounded-full flex items-center justify-center shadow-lg shadow-sky-200">
-               <div className="w-0.5 h-6 bg-white rounded-full"></div>
-             </div>
+          <div className="relative -top-6">
+            <div className="w-[60px] h-[60px] bg-sky-500 rounded-full flex items-center justify-center shadow-xl shadow-sky-200 cursor-pointer hover:scale-105 active:scale-95 transition-transform border-[4px] border-white">
+              <Plus className="w-8 h-8 text-white stroke-[3px]" />
+            </div>
           </div>
-          <div className="flex flex-col items-center gap-1 text-gray-400">
+          <div className="flex flex-col items-center gap-1 text-gray-300 cursor-pointer">
             <MessageCircle className="w-6 h-6 stroke-[1.5]" />
-            <span className="text-[10px]">커뮤니티</span>
+            <span className="text-[10px] font-medium">커뮤니티</span>
           </div>
-          <div className="flex flex-col items-center gap-1 text-gray-400">
+          <div className="flex flex-col items-center gap-1 text-gray-300 cursor-pointer">
             <User className="w-6 h-6 stroke-[1.5]" />
-            <span className="text-[10px]">마이페이지</span>
+            <span className="text-[10px] font-medium">마이페이지</span>
           </div>
-        </div>
+        </nav>
       </div>
     </div>
   );
