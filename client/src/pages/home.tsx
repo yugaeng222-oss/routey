@@ -52,7 +52,12 @@ export default function HomePage() {
             <section className="mt-10">
               <div className="flex items-center justify-between px-5 mb-[17px]">
                 <h2 className="text-xl font-bold text-slate-900">내 취향에 맞는 활동 추천</h2>
-                <span className="text-sm text-gray-400 flex items-center">더보기 +</span>
+                <button 
+                  className="text-[13px] text-[#767676] font-light flex items-center hover-elevate active-elevate-2"
+                  data-testid="button-more-section-1"
+                >
+                  더보기 +
+                </button>
               </div>
               
               <div className="flex overflow-x-auto px-5 gap-[10px] pb-4 scrollbar-hide">
@@ -110,7 +115,12 @@ export default function HomePage() {
             <section className="mt-8 overflow-visible">
               <div className="flex items-center justify-between px-5 mb-[17px]">
                 <h2 className="text-xl font-bold text-slate-900">오늘을 특별하게 만드는 방법</h2>
-                <span className="text-sm text-gray-400 flex items-center">더보기 +</span>
+                <button 
+                  className="text-[13px] text-[#767676] font-light flex items-center hover-elevate active-elevate-2"
+                  data-testid="button-more-section-2"
+                >
+                  더보기 +
+                </button>
               </div>
               
               <div className="flex overflow-x-auto px-5 gap-[15px] pb-6 scrollbar-hide w-full">
