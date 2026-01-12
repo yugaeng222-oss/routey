@@ -66,22 +66,22 @@ export default function HomePage() {
               <ScrollArea className="w-full">
                 <div className="flex px-5 gap-[15px] pb-4">
                   {/* Card 1 */}
-                  <div className="min-w-[260px] h-[320px] relative rounded-[15px] overflow-hidden group shrink-0 shadow-md">
+                  <div className="min-w-[280px] h-[350px] relative rounded-[15px] overflow-hidden shrink-0 shadow-lg border border-gray-100">
                     <img 
                       src={palaceImg}
                       alt="Palace" 
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/90" />
                     <div className="absolute top-4 left-4 flex flex-col gap-2">
                       <Heart className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                       <Info className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                     </div>
-                    <div className="absolute bottom-5 left-4 right-4">
-                      <h3 className="text-white text-lg font-bold mb-2 leading-tight">눈 내린 고궁과 온실 속 티타임</h3>
-                      <div className="flex flex-wrap gap-1.5">
+                    <div className="absolute bottom-6 left-4 right-4">
+                      <h3 className="text-white text-xl font-bold mb-3 leading-tight">눈 내린 고궁과 온실 속 티타임</h3>
+                      <div className="flex flex-wrap gap-2">
                         {['#혼자놀기', '#눈오는날', '#고궁산책'].map((tag) => (
-                          <span key={tag} className="text-[11px] px-2 py-0.5 bg-white/20 backdrop-blur-sm rounded-full text-white border border-white/20">
+                          <span key={tag} className="text-[12px] px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-white border border-white/20 font-light">
                             {tag}
                           </span>
                         ))}
@@ -90,22 +90,22 @@ export default function HomePage() {
                   </div>
 
                   {/* Card 2 */}
-                  <div className="min-w-[260px] h-[320px] relative rounded-[15px] overflow-hidden group shrink-0 shadow-md">
+                  <div className="min-w-[280px] h-[350px] relative rounded-[15px] overflow-hidden shrink-0 shadow-lg border border-gray-100">
                     <img 
                       src={beachImg}
                       alt="Beach" 
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/90" />
                     <div className="absolute top-4 left-4 flex flex-col gap-2">
                       <Heart className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                       <Info className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                     </div>
-                    <div className="absolute bottom-5 left-4 right-4">
-                      <h3 className="text-white text-lg font-bold mb-2 leading-tight">겨울바다 여행과 강릉 감성 한 스푼</h3>
-                      <div className="flex flex-wrap gap-1.5">
+                    <div className="absolute bottom-6 left-4 right-4">
+                      <h3 className="text-white text-xl font-bold mb-3 leading-tight">겨울바다 여행과 강릉 감성 한 스푼</h3>
+                      <div className="flex flex-wrap gap-2">
                         {['#4인여행', '#겨울바다', '#맛집투어'].map((tag) => (
-                          <span key={tag} className="text-[11px] px-2 py-0.5 bg-white/20 backdrop-blur-sm rounded-full text-white border border-white/20">
+                          <span key={tag} className="text-[12px] px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-white border border-white/20 font-light">
                             {tag}
                           </span>
                         ))}
@@ -113,7 +113,6 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  {/* Spacer to ensure 20px margin after the last card */}
                   <div className="min-w-[20px] shrink-0" />
                 </div>
                 <ScrollBar orientation="horizontal" className="hidden" />
@@ -138,19 +137,19 @@ export default function HomePage() {
               <ScrollArea className="w-full">
                 <div className="flex px-5 gap-[15px] pb-6">
                   {/* Small Card 1 */}
-                  <div className="min-w-[140px] shrink-0 flex flex-col gap-2 group cursor-pointer">
-                    <div className="w-full h-[140px] rounded-[15px] overflow-hidden relative shadow-sm border border-gray-100 group-hover:shadow-md transition-shadow">
+                  <div className="min-w-[150px] shrink-0 flex flex-col gap-2 group cursor-pointer">
+                    <div className="w-full h-[150px] rounded-[15px] overflow-hidden relative shadow-md border border-gray-100">
                       <img 
                         src={perfumeImg}
                         alt="Perfume" 
-                        className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500"
                       />
-                      <Heart className="absolute top-2 left-2 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
+                      <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                     </div>
-                    <div>
-                      <h3 className="font-bold text-[15px] leading-tight group-hover:text-sky-600 transition-colors">닷노트</h3>
-                      <p className="text-[12px] text-gray-500">강남구 향수공방</p>
-                      <div className="flex items-center gap-1 mt-0.5">
+                    <div className="px-1">
+                      <h3 className="font-bold text-[15px] leading-snug group-hover:text-sky-500 transition-colors">닷노트</h3>
+                      <p className="text-[12px] text-gray-500 font-light">강남구 향수공방</p>
+                      <div className="flex items-center gap-1 mt-1">
                         <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
                         <span className="text-[12px] font-bold">5.0</span>
                         <span className="text-[12px] text-gray-400">(1.5k)</span>
@@ -159,19 +158,19 @@ export default function HomePage() {
                   </div>
 
                   {/* Small Card 2 */}
-                  <div className="min-w-[140px] shrink-0 flex flex-col gap-2 group cursor-pointer">
-                    <div className="w-full h-[140px] rounded-[15px] overflow-hidden relative shadow-sm border border-gray-100 group-hover:shadow-md transition-shadow">
+                  <div className="min-w-[150px] shrink-0 flex flex-col gap-2 group cursor-pointer">
+                    <div className="w-full h-[150px] rounded-[15px] overflow-hidden relative shadow-md border border-gray-100">
                       <img 
                         src={libraryImg}
                         alt="Library" 
-                        className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500"
                       />
-                      <Heart className="absolute top-2 left-2 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
+                      <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                     </div>
-                    <div>
-                      <h3 className="font-bold text-[15px] leading-tight group-hover:text-sky-600 transition-colors truncate">현대카드 뮤직라이브러리</h3>
-                      <p className="text-[12px] text-gray-500">용산구 도서관</p>
-                      <div className="flex items-center gap-1 mt-0.5">
+                    <div className="px-1">
+                      <h3 className="font-bold text-[15px] leading-snug group-hover:text-sky-500 transition-colors truncate">현대카드 뮤직라이브러리</h3>
+                      <p className="text-[12px] text-gray-500 font-light">용산구 도서관</p>
+                      <div className="flex items-center gap-1 mt-1">
                         <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
                         <span className="text-[12px] font-bold">5.0</span>
                         <span className="text-[12px] text-gray-400">(800)</span>
@@ -180,19 +179,19 @@ export default function HomePage() {
                   </div>
 
                   {/* Small Card 3 */}
-                  <div className="min-w-[140px] shrink-0 flex flex-col gap-2 group cursor-pointer">
-                    <div className="w-full h-[140px] rounded-[15px] overflow-hidden relative shadow-sm border border-gray-100 group-hover:shadow-md transition-shadow">
+                  <div className="min-w-[150px] shrink-0 flex flex-col gap-2 group cursor-pointer">
+                    <div className="w-full h-[150px] rounded-[15px] overflow-hidden relative shadow-md border border-gray-100">
                       <img 
                         src={cafeImg}
                         alt="Cafe" 
-                        className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500"
                       />
-                      <Heart className="absolute top-2 left-2 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
+                      <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                     </div>
-                    <div>
-                      <h3 className="font-bold text-[15px] leading-tight group-hover:text-sky-600 transition-colors">온도커피</h3>
-                      <p className="text-[12px] text-gray-500">성수동 카페</p>
-                      <div className="flex items-center gap-1 mt-0.5">
+                    <div className="px-1">
+                      <h3 className="font-bold text-[15px] leading-snug group-hover:text-sky-500 transition-colors">온도커피</h3>
+                      <p className="text-[12px] text-gray-500 font-light">성수동 카페</p>
+                      <div className="flex items-center gap-1 mt-1">
                         <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
                         <span className="text-[12px] font-bold">4.8</span>
                         <span className="text-[12px] text-gray-400">(2.3k)</span>
@@ -200,28 +199,6 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  {/* Small Card 4 */}
-                  <div className="min-w-[140px] shrink-0 flex flex-col gap-2 group cursor-pointer">
-                    <div className="w-full h-[140px] rounded-[15px] overflow-hidden relative shadow-sm border border-gray-100 group-hover:shadow-md transition-shadow">
-                      <img 
-                        src={potteryImg}
-                        alt="Pottery" 
-                        className="w-full h-full object-cover transition-transform group-hover:scale-105"
-                      />
-                      <Heart className="absolute top-2 left-2 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-[15px] leading-tight group-hover:text-sky-600 transition-colors">흙공방</h3>
-                      <p className="text-[12px] text-gray-500">홍대 도자기체험</p>
-                      <div className="flex items-center gap-1 mt-0.5">
-                        <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                        <span className="text-[12px] font-bold">4.9</span>
-                        <span className="text-[12px] text-gray-400">(1.1k)</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Spacer to ensure 20px margin after the last card */}
                   <div className="min-w-[20px] shrink-0" />
                 </div>
                 <ScrollBar orientation="horizontal" className="hidden" />
