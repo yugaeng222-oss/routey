@@ -65,7 +65,7 @@ export default function HomePage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/70" />
                   <div className="absolute top-4 left-4 flex flex-col gap-2">
-                    <Heart className="w-6 h-6 text-white" />
+                    <Heart className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                     <Info className="w-6 h-6 text-white" />
                   </div>
                   <div className="absolute bottom-6 left-4 right-4">
@@ -89,7 +89,7 @@ export default function HomePage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/70" />
                   <div className="absolute top-4 left-4 flex flex-col gap-2">
-                    <Heart className="w-6 h-6 text-white" />
+                    <Heart className="w-6 h-6 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                     <Info className="w-6 h-6 text-white" />
                   </div>
                   <div className="absolute bottom-6 left-4 right-4">
@@ -122,7 +122,7 @@ export default function HomePage() {
                       alt="Perfume" 
                       className="w-full h-full object-cover"
                     />
-                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" />
+                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                   </div>
                   <div>
                     <h3 className="font-bold text-base">닷노트</h3>
@@ -143,7 +143,7 @@ export default function HomePage() {
                       alt="Library" 
                       className="w-full h-full object-cover"
                     />
-                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" />
+                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                   </div>
                   <div>
                     <h3 className="font-bold text-base tracking-tight">현대카드 뮤직라이브러리</h3>
@@ -164,7 +164,7 @@ export default function HomePage() {
                       alt="Cafe" 
                       className="w-full h-full object-cover"
                     />
-                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" />
+                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                   </div>
                   <div>
                     <h3 className="font-bold text-base">온도커피</h3>
@@ -185,7 +185,7 @@ export default function HomePage() {
                       alt="Pottery" 
                       className="w-full h-full object-cover"
                     />
-                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" />
+                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                   </div>
                   <div>
                     <h3 className="font-bold text-base">흙공방</h3>
@@ -206,7 +206,7 @@ export default function HomePage() {
                       alt="Gallery" 
                       className="w-full h-full object-cover"
                     />
-                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" />
+                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                   </div>
                   <div>
                     <h3 className="font-bold text-base">아트스페이스</h3>
