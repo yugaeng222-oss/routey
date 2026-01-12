@@ -241,7 +241,7 @@ export default function HomePage() {
               {/* List Items */}
               <div className="flex flex-col gap-6">
                 {/* Item 1 */}
-                <div className="flex gap-4">
+                <div className="flex gap-4 relative">
                   <div className="w-[80px] h-[80px] rounded-[12px] overflow-hidden shrink-0">
                     <img 
                       src={comicCafeImg}
@@ -249,6 +249,7 @@ export default function HomePage() {
                       className="w-full h-full object-cover"
                     />
                   </div>
+                  <Heart className="absolute top-2 left-2 w-4 h-4 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                   <div className="flex flex-col justify-center gap-1">
                     <h3 className="font-bold text-base">벌툰 논현점</h3>
                     <p className="text-sm text-gray-400">서울-강남구</p>
@@ -260,7 +261,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Item 2 */}
-                <div className="flex gap-4">
+                <div className="flex gap-4 relative">
                   <div className="w-[80px] h-[80px] rounded-[12px] overflow-hidden shrink-0">
                     <img 
                       src={cinemaImg}
@@ -268,6 +269,7 @@ export default function HomePage() {
                       className="w-full h-full object-cover"
                     />
                   </div>
+                  <Heart className="absolute top-2 left-2 w-4 h-4 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                   <div className="flex flex-col justify-center gap-1">
                     <h3 className="font-bold text-base">KU 시네마테크</h3>
                     <p className="text-sm text-gray-400">서울-강남구</p>
@@ -279,7 +281,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Item 3 */}
-                <div className="flex gap-4">
+                <div className="flex gap-4 relative">
                   <div className="w-[80px] h-[80px] rounded-[12px] overflow-hidden shrink-0">
                     <img 
                       src={parkImg}
@@ -287,6 +289,7 @@ export default function HomePage() {
                       className="w-full h-full object-cover"
                     />
                   </div>
+                  <Heart className="absolute top-2 left-2 w-4 h-4 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
                   <div className="flex flex-col justify-center gap-1">
                     <h3 className="font-bold text-base">망원 한강공원</h3>
                     <p className="text-sm text-gray-400">서울-강남구</p>
