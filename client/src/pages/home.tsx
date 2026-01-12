@@ -163,11 +163,11 @@ export default function HomePage() {
             </section>
 
             {/* Banner */}
-            <section className="mt-8 mx-0 h-[100px] relative overflow-hidden">
+            <section className="mt-8 mx-0 relative overflow-hidden flex justify-center">
                <img 
                  src={bannerImg} 
                  alt="New Year Coupon Pack" 
-                 className="w-full h-full object-cover"
+                 className="w-full h-auto object-contain"
                />
             </section>
 
