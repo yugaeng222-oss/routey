@@ -22,6 +22,7 @@ import perfumeImg from '@assets/stock_images/perfume_making_works_81b7327b.jpg';
 import libraryImg from '@assets/stock_images/modern_vinyl_library_04729a47.jpg';
 import comicCafeImg from '@assets/stock_images/cozy_comic_book_cafe_e96dcdc1.jpg';
 import cinemaImg from '@assets/stock_images/cinema_theater_inter_36a21a03.jpg';
+import bannerImg from '@assets/banner_1768186626783.png';
 import parkImg from '@assets/stock_images/han_river_park_seoul_961e6b70.jpg';
 
 export default function HomePage() {
@@ -162,16 +163,12 @@ export default function HomePage() {
             </section>
 
             {/* Banner */}
-            <section className="mt-8 mx-0 bg-pink-50 h-[100px] flex items-center justify-between px-6 relative overflow-hidden">
-               <div className="z-10">
-                 <p className="text-xs text-blue-600 font-bold mb-1">루티가 처음인 고객님께 !</p>
-                 <h3 className="text-xl font-extrabold text-slate-800 leading-tight">새해기념<br/>웰컴 쿠폰팩 !</h3>
-               </div>
-               <div className="bg-white rounded-full p-6 shadow-sm z-10 border-2 border-dashed border-blue-200">
-                 <span className="text-blue-600 font-black text-xl">2026</span>
-               </div>
-               {/* Decorative circles */}
-               <div className="absolute -right-4 -bottom-10 w-32 h-32 bg-pink-100 rounded-full blur-2xl"></div>
+            <section className="mt-8 mx-0 h-[100px] relative overflow-hidden">
+               <img 
+                 src={bannerImg} 
+                 alt="New Year Coupon Pack" 
+                 className="w-full h-full object-cover"
+               />
             </section>
 
             {/* Section 3: 내 주변의 새로운 발견 */}
