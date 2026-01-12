@@ -50,10 +50,10 @@ export default function HomePage() {
           <div className="pb-8">
             {/* Section 1: 내 취향에 맞는 활동 추천 */}
             <section className="mt-10">
-              <div className="flex items-center justify-between px-5 mb-[17px]">
+              <div className="flex items-center justify-between px-5 mb-[17px] relative">
                 <h2 className="text-xl font-bold text-slate-900">내 취향에 맞는 활동 추천</h2>
                 <button 
-                  className="text-[13px] text-[#767676] font-light flex items-center hover-elevate active-elevate-2"
+                  className="text-[13px] text-[#767676] font-light flex items-center absolute right-5 top-1/2 -translate-y-1/2"
                   data-testid="button-more-section-1"
                 >
                   더보기 +
@@ -113,10 +113,10 @@ export default function HomePage() {
 
             {/* Section 2: 오늘을 특별하게 만드는 방법 */}
             <section className="mt-8 overflow-visible">
-              <div className="flex items-center justify-between px-5 mb-[17px]">
+              <div className="flex items-center justify-between px-5 mb-[17px] relative">
                 <h2 className="text-xl font-bold text-slate-900">오늘을 특별하게 만드는 방법</h2>
                 <button 
-                  className="text-[13px] text-[#767676] font-light flex items-center hover-elevate active-elevate-2"
+                  className="text-[13px] text-[#767676] font-light flex items-center absolute right-5 top-1/2 -translate-y-1/2"
                   data-testid="button-more-section-2"
                 >
                   더보기 +
