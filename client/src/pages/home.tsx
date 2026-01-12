@@ -126,11 +126,11 @@ export default function HomePage() {
                   </div>
                   <div>
                     <h3 className="font-bold text-base">닷노트</h3>
-                    <p className="text-xs text-gray-500">강남구 향수공방</p>
+                    <p className="text-[13px] text-gray-500">강남구 향수공방</p>
                     <div className="flex items-center gap-1 mt-1">
                       <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                      <span className="text-xs font-bold">5.0</span>
-                      <span className="text-xs text-gray-400">(1,500)</span>
+                      <span className="text-[13px] font-bold">5.0</span>
+                      <span className="text-[13px] text-gray-400">(1,500)</span>
                     </div>
                   </div>
                 </div>
@@ -147,11 +147,11 @@ export default function HomePage() {
                   </div>
                   <div>
                     <h3 className="font-bold text-base tracking-tight">현대카드 뮤직라이브러리</h3>
-                    <p className="text-xs text-gray-500">용산구 도서관</p>
+                    <p className="text-[13px] text-gray-500">용산구 도서관</p>
                     <div className="flex items-center gap-1 mt-1">
                       <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                      <span className="text-xs font-bold">5.0</span>
-                      <span className="text-xs text-gray-400">(800)</span>
+                      <span className="text-[13px] font-bold">5.0</span>
+                      <span className="text-[13px] text-gray-400">(800)</span>
                     </div>
                   </div>
                 </div>
@@ -168,11 +168,11 @@ export default function HomePage() {
                   </div>
                   <div>
                     <h3 className="font-bold text-base">온도커피</h3>
-                    <p className="text-xs text-gray-500">성수동 카페</p>
+                    <p className="text-[13px] text-gray-500">성수동 카페</p>
                     <div className="flex items-center gap-1 mt-1">
                       <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                      <span className="text-xs font-bold">4.8</span>
-                      <span className="text-xs text-gray-400">(2,340)</span>
+                      <span className="text-[13px] font-bold">4.8</span>
+                      <span className="text-[13px] text-gray-400">(2,340)</span>
                     </div>
                   </div>
                 </div>
@@ -189,11 +189,11 @@ export default function HomePage() {
                   </div>
                   <div>
                     <h3 className="font-bold text-base">흙공방</h3>
-                    <p className="text-xs text-gray-500">홍대 도자기체험</p>
+                    <p className="text-[13px] text-gray-500">홍대 도자기체험</p>
                     <div className="flex items-center gap-1 mt-1">
                       <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                      <span className="text-xs font-bold">4.9</span>
-                      <span className="text-xs text-gray-400">(1,120)</span>
+                      <span className="text-[13px] font-bold">4.9</span>
+                      <span className="text-[13px] text-gray-400">(1,120)</span>
                     </div>
                   </div>
                 </div>
@@ -210,11 +210,11 @@ export default function HomePage() {
                   </div>
                   <div>
                     <h3 className="font-bold text-base">아트스페이스</h3>
-                    <p className="text-xs text-gray-500">삼청동 전시관</p>
+                    <p className="text-[13px] text-gray-500">삼청동 전시관</p>
                     <div className="flex items-center gap-1 mt-1">
                       <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                      <span className="text-xs font-bold">4.7</span>
-                      <span className="text-xs text-gray-400">(680)</span>
+                      <span className="text-[13px] font-bold">4.7</span>
+                      <span className="text-[13px] text-gray-400">(680)</span>
                     </div>
                   </div>
                 </div>
