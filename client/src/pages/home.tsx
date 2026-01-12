@@ -24,6 +24,9 @@ import comicCafeImg from '@assets/stock_images/cozy_comic_book_cafe_e96dcdc1.jpg
 import cinemaImg from '@assets/stock_images/cinema_theater_inter_36a21a03.jpg';
 import bannerImg from '@assets/banner_1768186626783.png';
 import parkImg from '@assets/stock_images/han_river_park_seoul_961e6b70.jpg';
+import cafeImg from '@assets/stock_images/cozy_korean_cafe_int_30540cfd.jpg';
+import potteryImg from '@assets/stock_images/pottery_ceramic_work_081324e4.jpg';
+import galleryImg from '@assets/stock_images/modern_art_gallery_e_6114cef1.jpg';
 
 export default function HomePage() {
   return (
@@ -153,10 +156,66 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                 {/* Small Card 3 (Partial to show scroll) */}
-                 <div className="min-w-[160px] shrink-0 flex flex-col gap-2 opacity-50">
-                  <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative bg-gray-200">
-                     {/* Placeholder */}
+                {/* Small Card 3 */}
+                <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
+                  <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
+                    <img 
+                      src={cafeImg}
+                      alt="Cafe" 
+                      className="w-full h-full object-cover"
+                    />
+                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-base">온도커피</h3>
+                    <p className="text-xs text-gray-500">성수동 카페</p>
+                    <div className="flex items-center gap-1 mt-1">
+                      <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                      <span className="text-xs font-bold">4.8</span>
+                      <span className="text-xs text-gray-400">(2,340)</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Small Card 4 */}
+                <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
+                  <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
+                    <img 
+                      src={potteryImg}
+                      alt="Pottery" 
+                      className="w-full h-full object-cover"
+                    />
+                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-base">흙공방</h3>
+                    <p className="text-xs text-gray-500">홍대 도자기체험</p>
+                    <div className="flex items-center gap-1 mt-1">
+                      <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                      <span className="text-xs font-bold">4.9</span>
+                      <span className="text-xs text-gray-400">(1,120)</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Small Card 5 */}
+                <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
+                  <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
+                    <img 
+                      src={galleryImg}
+                      alt="Gallery" 
+                      className="w-full h-full object-cover"
+                    />
+                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-base">아트스페이스</h3>
+                    <p className="text-xs text-gray-500">삼청동 전시관</p>
+                    <div className="flex items-center gap-1 mt-1">
+                      <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                      <span className="text-xs font-bold">4.7</span>
+                      <span className="text-xs text-gray-400">(680)</span>
+                    </div>
                   </div>
                 </div>
               </div>
