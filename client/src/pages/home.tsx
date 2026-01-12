@@ -52,12 +52,14 @@ export default function HomePage() {
             <section className="mt-10">
               <div className="flex items-center justify-between px-5 mb-[17px] relative">
                 <h2 className="text-xl font-bold text-slate-900">내 취향에 맞는 활동 추천</h2>
-                <button 
-                  className="text-[13px] text-[#767676] font-light flex items-center absolute right-5 top-1/2 -translate-y-1/2"
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  className="text-[13px] text-[#767676] font-light flex items-center absolute right-5 top-1/2 -translate-y-1/2 h-auto p-0 hover:bg-transparent"
                   data-testid="button-more-section-1"
                 >
                   더보기 +
-                </button>
+                </Button>
               </div>
               
               <div className="flex overflow-x-auto px-5 gap-[10px] pb-4 scrollbar-hide">
@@ -115,123 +117,128 @@ export default function HomePage() {
             <section className="mt-8 overflow-visible">
               <div className="flex items-center justify-between px-5 mb-[17px] relative">
                 <h2 className="text-xl font-bold text-slate-900">오늘을 특별하게 만드는 방법</h2>
-                <button 
-                  className="text-[13px] text-[#767676] font-light flex items-center absolute right-5 top-1/2 -translate-y-1/2"
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  className="text-[13px] text-[#767676] font-light flex items-center absolute right-5 top-1/2 -translate-y-1/2 h-auto p-0 hover:bg-transparent"
                   data-testid="button-more-section-2"
                 >
                   더보기 +
-                </button>
+                </Button>
               </div>
               
-              <div className="flex overflow-x-auto px-5 gap-[15px] pb-6 scrollbar-hide w-full">
-                {/* Small Card 1 */}
-                <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
-                  <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
-                    <img 
-                      src={perfumeImg}
-                      alt="Perfume" 
-                      className="w-full h-full object-cover"
-                    />
-                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-base">닷노트</h3>
-                    <p className="text-[13px] text-gray-500">강남구 향수공방</p>
-                    <div className="flex items-center gap-1 mt-1">
-                      <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                      <span className="text-[13px] font-bold">5.0</span>
-                      <span className="text-[13px] text-gray-400">(1,500)</span>
+              <ScrollArea className="w-full">
+                <div className="flex px-5 gap-[15px] pb-6">
+                  {/* Small Card 1 */}
+                  <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
+                    <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
+                      <img 
+                        src={perfumeImg}
+                        alt="Perfume" 
+                        className="w-full h-full object-cover"
+                      />
+                      <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-base">닷노트</h3>
+                      <p className="text-[13px] text-gray-500">강남구 향수공방</p>
+                      <div className="flex items-center gap-1 mt-1">
+                        <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                        <span className="text-[13px] font-bold">5.0</span>
+                        <span className="text-[13px] text-gray-400">(1,500)</span>
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Small Card 2 */}
-                <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
-                  <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
-                    <img 
-                      src={libraryImg}
-                      alt="Library" 
-                      className="w-full h-full object-cover"
-                    />
-                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-base tracking-tight">현대카드 뮤직라이브러리</h3>
-                    <p className="text-[13px] text-gray-500">용산구 도서관</p>
-                    <div className="flex items-center gap-1 mt-1">
-                      <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                      <span className="text-[13px] font-bold">5.0</span>
-                      <span className="text-[13px] text-gray-400">(800)</span>
+                  {/* Small Card 2 */}
+                  <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
+                    <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
+                      <img 
+                        src={libraryImg}
+                        alt="Library" 
+                        className="w-full h-full object-cover"
+                      />
+                      <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-base tracking-tight">현대카드 뮤직라이브러리</h3>
+                      <p className="text-[13px] text-gray-500">용산구 도서관</p>
+                      <div className="flex items-center gap-1 mt-1">
+                        <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                        <span className="text-[13px] font-bold">5.0</span>
+                        <span className="text-[13px] text-gray-400">(800)</span>
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Small Card 3 */}
-                <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
-                  <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
-                    <img 
-                      src={cafeImg}
-                      alt="Cafe" 
-                      className="w-full h-full object-cover"
-                    />
-                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-base">온도커피</h3>
-                    <p className="text-[13px] text-gray-500">성수동 카페</p>
-                    <div className="flex items-center gap-1 mt-1">
-                      <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                      <span className="text-[13px] font-bold">4.8</span>
-                      <span className="text-[13px] text-gray-400">(2,340)</span>
+                  {/* Small Card 3 */}
+                  <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
+                    <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
+                      <img 
+                        src={cafeImg}
+                        alt="Cafe" 
+                        className="w-full h-full object-cover"
+                      />
+                      <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-base">온도커피</h3>
+                      <p className="text-[13px] text-gray-500">성수동 카페</p>
+                      <div className="flex items-center gap-1 mt-1">
+                        <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                        <span className="text-[13px] font-bold">4.8</span>
+                        <span className="text-[13px] text-gray-400">(2,340)</span>
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Small Card 4 */}
-                <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
-                  <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
-                    <img 
-                      src={potteryImg}
-                      alt="Pottery" 
-                      className="w-full h-full object-cover"
-                    />
-                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-base">흙공방</h3>
-                    <p className="text-[13px] text-gray-500">홍대 도자기체험</p>
-                    <div className="flex items-center gap-1 mt-1">
-                      <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                      <span className="text-[13px] font-bold">4.9</span>
-                      <span className="text-[13px] text-gray-400">(1,120)</span>
+                  {/* Small Card 4 */}
+                  <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
+                    <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
+                      <img 
+                        src={potteryImg}
+                        alt="Pottery" 
+                        className="w-full h-full object-cover"
+                      />
+                      <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-base">흙공방</h3>
+                      <p className="text-[13px] text-gray-500">홍대 도자기체험</p>
+                      <div className="flex items-center gap-1 mt-1">
+                        <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                        <span className="text-[13px] font-bold">4.9</span>
+                        <span className="text-[13px] text-gray-400">(1,120)</span>
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Small Card 5 */}
-                <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
-                  <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
-                    <img 
-                      src={galleryImg}
-                      alt="Gallery" 
-                      className="w-full h-full object-cover"
-                    />
-                    <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-base">아트스페이스</h3>
-                    <p className="text-[13px] text-gray-500">삼청동 전시관</p>
-                    <div className="flex items-center gap-1 mt-1">
-                      <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                      <span className="text-[13px] font-bold">4.7</span>
-                      <span className="text-[13px] text-gray-400">(680)</span>
+                  {/* Small Card 5 */}
+                  <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
+                    <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
+                      <img 
+                        src={galleryImg}
+                        alt="Gallery" 
+                        className="w-full h-full object-cover"
+                      />
+                      <Heart className="absolute top-3 left-3 w-5 h-5 text-white" fill="#A1A1A1" fillOpacity={0.61} strokeWidth={1.5} />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-base">아트스페이스</h3>
+                      <p className="text-[13px] text-gray-500">삼청동 전시관</p>
+                      <div className="flex items-center gap-1 mt-1">
+                        <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                        <span className="text-[13px] font-bold">4.7</span>
+                        <span className="text-[13px] text-gray-400">(680)</span>
+                      </div>
                     </div>
                   </div>
+                  
+                  {/* Spacer to ensure 20px margin after the last card */}
+                  <div className="min-w-[20px] shrink-0" />
                 </div>
-                
-                {/* Spacer to ensure last card right edge and scrollbar end are visible */}
-                <div className="min-w-[20px] h-1 shrink-0" />
-              </div>
+                <ScrollBar orientation="horizontal" className="hidden" />
+              </ScrollArea>
             </section>
 
             {/* Banner */}
