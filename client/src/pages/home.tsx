@@ -107,13 +107,13 @@ export default function HomePage() {
             </section>
 
             {/* Section 2: 오늘을 특별하게 만드는 방법 */}
-            <section className="mt-8">
+            <section className="mt-8 overflow-visible">
               <div className="flex items-center justify-between px-5 mb-[17px]">
                 <h2 className="text-xl font-bold text-slate-900">오늘을 특별하게 만드는 방법</h2>
                 <span className="text-sm text-gray-400 flex items-center">더보기 +</span>
               </div>
               
-              <div className="flex overflow-x-auto px-5 gap-[15px] pb-6 scrollbar-hide">
+              <div className="flex overflow-x-auto px-5 gap-[15px] pb-6 scrollbar-hide w-full">
                 {/* Small Card 1 */}
                 <div className="min-w-[160px] shrink-0 flex flex-col gap-2">
                   <div className="w-full h-[160px] rounded-[10px] overflow-hidden relative">
@@ -219,13 +219,13 @@ export default function HomePage() {
                   </div>
                 </div>
                 
-                {/* Fixed Spacer for end of scroll */}
-                <div className="w-5 shrink-0" aria-hidden="true" />
+                {/* Spacer to ensure last card right edge and scrollbar end are visible */}
+                <div className="min-w-[20px] h-1 shrink-0" />
               </div>
             </section>
 
             {/* Banner */}
-            <section className="mt-8 mx-0 relative overflow-hidden flex justify-center w-full">
+            <section className="mt-8 px-0 flex justify-center w-full">
                <img 
                  src={bannerImg} 
                  alt="New Year Coupon Pack" 
