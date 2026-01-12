@@ -220,7 +220,7 @@ export default function HomePage() {
                 </div>
                 
                 {/* Spacing for horizontal scroll to ensure 20px margin after last card */}
-                <div className="min-w-[5px] shrink-0" />
+                <div className="min-w-[20px] h-[160px] shrink-0" />
               </div>
             </section>
 
