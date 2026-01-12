@@ -173,21 +173,8 @@ export default function HomePage() {
 
             {/* Section 3: 내 주변의 새로운 발견 */}
             <section className="mt-10 px-5">
-              <h2 className="text-xl font-bold text-slate-900 mb-4">내 주변의 새로운 발견</h2>
+              <h2 className="text-xl font-bold text-slate-900 mb-[17px]">내 주변의 새로운 발견</h2>
               
-              {/* Filter Chips */}
-              <div className="flex overflow-x-auto gap-2 mb-6 scrollbar-hide">
-                {['데이트', '카페', '뷰맛집', '새로오픈', '넓은', '혼밥'].map((chip) => (
-                  <Badge 
-                    key={chip} 
-                    variant="outline" 
-                    className="rounded-full px-4 py-1.5 font-normal text-slate-500 border-slate-200 whitespace-nowrap bg-white hover:bg-slate-50"
-                  >
-                    {chip}
-                  </Badge>
-                ))}
-              </div>
-
               {/* List Items */}
               <div className="flex flex-col gap-6">
                 {/* Item 1 */}
