@@ -85,7 +85,7 @@ export default function HomePage() {
 
   return (
     <div className="flex justify-center bg-[#F8F9FA] min-h-screen font-pretendard">
-      <div className="w-[390px] min-h-screen bg-white pb-[100px] shadow-2xl relative overflow-x-hidden flex flex-col">
+      <div className="w-full max-w-[430px] min-h-screen bg-white pb-[100px] shadow-2xl relative overflow-x-hidden flex flex-col">
         {/* Header */}
         <header className="flex items-center justify-between px-5 h-[60px] bg-white sticky top-0 z-[100] border-b border-gray-50">
           <div className="flex items-center gap-1 text-sky-500 font-bold text-xl tracking-tight">
@@ -212,7 +212,7 @@ export default function HomePage() {
         </main>
 
         {/* Fixed Bottom Nav */}
-        <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-[390px] h-[85px] bg-white border-t border-gray-100 flex items-center justify-around px-6 z-[200] rounded-t-[25px] shadow-[0_-5px_20px_rgba(0,0,0,0.05)]">
+        <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] h-[85px] bg-white border-t border-gray-100 flex items-center justify-around px-4 sm:px-6 z-[200] rounded-t-[25px] shadow-[0_-5px_20px_rgba(0,0,0,0.05)]">
           <div className="flex flex-col items-center gap-1 text-sky-500 cursor-pointer">
             <Home className="w-6 h-6 stroke-[1.5]" />
             <span className="text-[10px] font-medium">홈</span>
