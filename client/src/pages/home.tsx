@@ -13,6 +13,7 @@ import {
   Plus
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 
 // Import stock images
 import palaceImg from '@assets/stock_images/korean_palace_winter_9e5931cb.jpg';
@@ -216,10 +217,12 @@ export default function HomePage() {
             <Home className="w-6 h-6 stroke-[1.5]" />
             <span className="text-[10px] font-medium">홈</span>
           </div>
-          <div className="flex flex-col items-center gap-1 text-gray-300 cursor-pointer">
-            <Compass className="w-6 h-6 stroke-[1.5]" />
-            <span className="text-[10px] font-medium">탐색</span>
-          </div>
+          <Link href="/discover">
+            <div className="flex flex-col items-center gap-1 text-gray-300 cursor-pointer">
+              <Compass className="w-6 h-6 stroke-[1.5]" />
+              <span className="text-[10px] font-medium">탐색</span>
+            </div>
+          </Link>
           <div className="relative -top-6">
             <div className="w-[60px] h-[60px] bg-sky-500 rounded-full flex items-center justify-center shadow-xl shadow-sky-200 cursor-pointer hover:scale-105 active:scale-95 transition-transform border-[4px] border-white">
               <Plus className="w-8 h-8 text-white stroke-[3px]" />
