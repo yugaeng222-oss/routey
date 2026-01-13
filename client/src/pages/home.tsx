@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 
 // Import stock images
+import s1_1Img from '@assets/s1-1_1768265879267.png';
 import palaceImg from '@assets/stock_images/korean_palace_winter_9e5931cb.jpg';
 import beachImg from '@assets/stock_images/winter_sea_beach_66cbd965.jpg';
 import perfumeImg from '@assets/stock_images/perfume_making_works_81b7327b.jpg';
@@ -117,7 +118,7 @@ export default function HomePage() {
               style={{ scrollSnapType: 'x proximity' }}
             >
               {[
-                { img: palaceImg, title: "눈 내린 고궁과 온실 속 티타임", tags: ["#혼자놀기", "#눈오는날", "#고궁산책"] },
+                { img: s1_1Img, title: "눈 내린 고궁과 온실 속 티타임", tags: ["#혼자놀기", "#눈오는날", "#고궁산책"] },
                 { img: beachImg, title: "겨울바다 여행과 강릉 감성", tags: ["#4인여행", "#겨울바다", "#맛집투어"] }
               ].map((item, idx) => (
                 <div key={idx} className="min-w-[280px] h-[350px] relative rounded-[20px] overflow-hidden shrink-0 shadow-lg scroll-snap-align-start group">
